@@ -1,0 +1,120 @@
+﻿<Window x:Class="Практическая_12.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Практическая_12"
+        mc:Ignorable="d"
+        Title="Практическая 12" Height="450" Width="800" ResizeMode="NoResize" Icon="/csharp-exercises.png" >
+    <DockPanel>
+
+        <!--  МЕНЮ -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Выход" Icon="❌" Click="Exit_Click"/>
+            </MenuItem>
+
+            <MenuItem Header="Справка">
+                <MenuItem Header="О программе" Icon="📦" Click="About_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!--  СТАТУСНАЯ СТРОКА  -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTask" Text="Задача 1"/>
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock x:Name="StatusDate"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!--ВКЛАДКИ  -->
+        <TabControl x:Name="Tabs" SelectionChanged="Tabs_SelectionChanged">
+
+            <!--  ЗАДАЧА 1  -->
+            <TabItem Header="Треугольник">
+
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!--  Исходные данные  -->
+                    <GroupBox Header="Исходные данные" Margin="5"
+                              ContextMenuOpening="ContextMenu_Opening">
+                        <StackPanel Margin="10">
+
+                            <TextBlock Text="Катет a:"/>
+                            <TextBox x:Name="tb_A" TextChanged="ClearTriangle"
+                                     Margin="0 5"/>
+
+                            <TextBlock Text="Катет b:"/>
+                            <TextBox x:Name="tb_B" TextChanged="ClearTriangle"
+                                     Margin="0 5"/>
+
+                            <Button Content="Рассчитать" Click="CalcTriangle_Click"
+                                    Margin="0 10 0 0"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!--  Результат  -->
+                    <GroupBox Header="Результат" Margin="5" Grid.Column="1"
+                              ContextMenuOpening="ContextMenu_Opening">
+                        <StackPanel Margin="10">
+
+                            <TextBlock Text="Гипотенуза:"/>
+                            <TextBox x:Name="tb_C" IsReadOnly="True" Margin="0 5"/>
+
+                            <TextBlock Text="Периметр:"/>
+                            <TextBox x:Name="tb_P" IsReadOnly="True" Margin="0 5"/>
+
+                        </StackPanel>
+                    </GroupBox>
+
+                </Grid>
+
+            </TabItem>
+
+            <!--  ЗАДАЧА 2  -->
+            <TabItem Header="Разряд сотен">
+
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!--Исходные данные-->
+                    <GroupBox Header="Исходные данные" Margin="5"
+                              ContextMenuOpening="ContextMenu_Opening">
+                        <StackPanel Margin="10">
+
+                            <TextBlock Text="Число > 999:"/>
+                            <TextBox x:Name="tb_Num" TextChanged="ClearHundreds" MaxLength="15"
+                                     Margin="0 5"/>
+
+                            <Button Content="Рассчитать" Click="CalcHundreds_Click"
+                                    Margin="0 10 0 0"/>
+                        </StackPanel>
+                    </GroupBox>
+                    <!--Результат-->
+                    <GroupBox Header="Результат" Margin="5" Grid.Column="1"
+                              ContextMenuOpening="ContextMenu_Opening">
+                        <StackPanel Margin="10">
+
+                            <TextBlock Text="Сотни:"/>
+                            <TextBox x:Name="tb_Hundreds" IsReadOnly="True" Margin="0 5"/>
+
+                        </StackPanel>
+                    </GroupBox>
+
+                </Grid>
+
+            </TabItem>
+
+        </TabControl>
+
+    </DockPanel>
+</Window>
